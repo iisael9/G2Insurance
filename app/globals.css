@@ -3,18 +3,115 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf9f6;
+  --foreground: #191512;
+  --card: #ffffff;
+  --card-foreground: #191512;
+  --primary: #c8202b;
+  --primary-hover: #a81a23;
+  --primary-foreground: #ffffff;
+  --primary-soft: #f47c82;
+  --primary-deep: #6e1319;
+  --secondary: #f1ece5;
+  --secondary-foreground: #191512;
+  --muted: #efeae3;
+  --muted-foreground: #6b6259;
+  --border: #e2dbd2;
+  --input: #d3cbc1;
+  --ring: #c8202b;
+  --ink: #16120f;
+  --ink-foreground: #f7f3ee;
+  --ink-muted: #b8afa5;
+  --ink-border: #2f2722;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--primary);
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply font-display text-sm font-semibold uppercase tracking-[0.2em];
+  }
+
+  .link-underline {
+    @apply underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-semibold text-foreground;
+  }
+
+  .field-input {
+    @apply block w-full rounded-sm border border-input bg-card px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 0.68, 0.2, 1) both;
+}
+
+.rise-1 {
+  animation-delay: 0.08s;
+}
+
+.rise-2 {
+  animation-delay: 0.16s;
+}
+
+.rise-3 {
+  animation-delay: 0.24s;
+}
+
+.rise-4 {
+  animation-delay: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise {
+    animation: none;
   }
 }

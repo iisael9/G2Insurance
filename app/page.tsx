@@ -1,236 +1,400 @@
-"use client";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Clock,
+  FileText,
+  Handshake,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
+import { CoverageGrid } from "./components/coverage-grid";
+import { FaqList } from "./components/faq-list";
+import { QuoteSection } from "./components/quote-section";
+import { ButtonLink, buttonStyles } from "./components/ui/button";
+import { assurancePoints, homeFaqs, reviews, site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-import { SetStateAction, useState } from 'react';
-import Head from 'next/head';
-import Image from 'next/image';
-import sendEmail from './actions';
-import Carousel from './components/carousel';
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: site.title,
+    description: site.description,
+    path: "/",
+  }),
+  title: { absolute: site.title },
+};
 
-export default function Home() {
-  const [isModalOpen, setModalOpen] = useState(false);
-  const [modalContent, setModalContent] = useState({ title: '', description: '', icon: '' });
-  const [isConfirmationOpen, setConfirmationOpen] = useState(false);
+const assuranceIcons = [MapPin, Handshake, FileText, ShieldCheck];
 
-  const insuranceCoverages = [
-    { id: 1, title: 'Business Owners Policy', description: 'A combination of commercial general liability and property insurance to help protect your business against a variety of claims.', icon: '/business-and-business.png' },
-    { id: 2, title: 'Commercial General Liability', description: 'Protects your business from common lawsuits arising from everyday business activities.', icon: '/commercial-structures.png' },
-    { id: 3, title: 'Commercial Property Insurance', description: 'Protects your owned or rented building, plus equipment used to operate your business (Fire, Burglary, Theft, Wind, Lightning).', icon: '/property-sale.png' },
-    { id: 4, title: 'Commercial Umbrella Insurance', description: 'Provides an extra layer of liability protection by covering costs that go beyond your other liability coverage limits (Ex: CGL, WC, AL).', icon: '/umbrella.png' },
-    { id: 5, title: 'Garage Keepers Insurance', description: "It protects your customers' vehicle when it's kept at a covered location to perform service. Vehicles are protected in case a vehicle is damaged by fire, theft, vandalism, and/or collision.", icon: '/garage.png' },
-    { id: 6, title: 'Inland Marine Insurance', description: "Protects movable/business property that is transported on land or temporarily stored by a third party.", icon: '/cruise.png' },
-    { id: 7, title: 'Professional Liability/Errors & Omissions', description: "Protects business professionals from negligence or mistakes related to the professional services provided.", icon: '/suit-and-tie.png' },
-    { id: 8, title: 'Workers Compensation', description: "Provides financial support for employees who get hurt or sick during work hours. It also protects employers from lawsuits related to work injuries.", icon: '/worker.png' },
-    { id: 9, title: 'Commercial Auto Insurance', description: "Covers business vehicles for things like injury to someone else, driver injury, damage to someone else's property and/or damage to your vehicle/s.", icon: '/pretzel-truck.png' },
-  ];
+const whyG2 = [
+  {
+    title: "We compare — we don't push.",
+    body: "As an independent brokerage, we can show you options from multiple carriers and explain the trade-offs.",
+  },
+  {
+    title: "Plain-English explanations.",
+    body: "We translate limits, deductibles, and exclusions so you know what you're buying before you buy it.",
+  },
+  {
+    title: "Local and accountable.",
+    body: "You'll work with a licensed broker in Ontario who knows your account — not a rotating call center.",
+  },
+  {
+    title: "Support beyond the sale.",
+    body: "Certificates of insurance, renewals, and claim guidance when you need them.",
+  },
+];
 
-  const openModal = (coverage: SetStateAction<{ title: string; description: string; icon: string; }>) => {
-    setModalContent(coverage);
-    setModalOpen(true);
-  };
+const steps = [
+  {
+    number: "01",
+    title: "Tell us about your business",
+    body: "Call, email, or send the quote form with a few basics: what you do, what you own or drive, your employees, and any coverage a landlord or client requires.",
+  },
+  {
+    number: "02",
+    title: "We compare carriers",
+    body: "We match your risk with the right carriers and walk you through options side by side — limits, deductibles, and cost.",
+  },
+  {
+    number: "03",
+    title: "You're covered and supported",
+    body: "Once you choose, we bind coverage, send your documents, and stay available for certificates, renewals, and claims.",
+  },
+];
 
-  const closeModal = () => {
-    setModalOpen(false);
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.target as HTMLFormElement);
-
-    try {
-      await sendEmail(formData);
-      setConfirmationOpen(true);
-    } catch (error) {
-      console.error("Error sending email:", error);
-      alert("There was an issue sending your message. Please try again.");
-    }
-  };
-
-  const closeConfirmation = () => {
-    setConfirmationOpen(false);
-  };
-
+export default function HomePage() {
   return (
-    <div className="min-h-screen">
-      {/* SEO Metadata */}
-      <Head>
-        <title>G2 Insurance Broker - Business & Auto Insurance in Ontario, CA</title>
-        <meta name="description" content="G2 Insurance specializes in business and auto insurance solutions in Ontario, California. Get personalized quotes and expert coverage today!" />
-        <meta name="keywords" content="insurance broker, business insurance, auto insurance, Ontario CA, G2 Insurance, liability insurance, commercial insurance" />
-        <meta property="og:title" content="G2 Insurance Broker - Business & Auto Insurance" />
-        <meta property="og:description" content="G2 Insurance provides expert business and auto insurance solutions in Ontario, CA." />
-        <meta property="og:image" content="/og-image.jpg" />
-        <meta property="og:url" content="https://g2insurance.vercel.app/" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Head>
-
-      {/* Header Section */}
-      <header className="top-0 bg-gradient-to-r from-[#A1373B] via-[#CD252B] to-[#A1373B] text-white py-4 z-50 shadow-xl">
-        <div className='h-full w-full bg-white p-2 flex flex-wrap justify-between items-center text-[#6C605E]'>
-          <div className="flex items-center space-x-4">
-            <Image src="/g2logo.png" alt="Logo" width={80} height={80} />
-            <h1 className="text-lg font-bold text-[#CD252B]">G2 Business & Auto Insurance</h1>
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-ink text-ink-foreground">
+        <div className="container-x relative grid gap-10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
+          <div className="flex flex-col justify-center lg:col-span-7">
+            <p className="eyebrow rise flex items-center gap-3 text-primary-soft">
+              <span aria-hidden className="h-2 w-2 shrink-0 bg-primary" />
+              Independent insurance broker · Ontario, CA
+            </p>
+            <h1 className="rise rise-1 mt-6 font-display text-[2.75rem] font-bold uppercase leading-[0.9] tracking-[-0.01em] text-balance sm:text-6xl lg:text-[4.6rem] xl:text-[5.1rem]">
+              Business &amp; auto insurance in{" "}
+              <span className="text-primary-soft">Ontario, CA</span>
+            </h1>
+            <p className="rise rise-2 mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+              G2 is a local, independent broker. We compare coverage from multiple carriers to
+              protect your business, your vehicles, and the people who keep them running — then
+              stay with you at renewal and claim time.
+            </p>
+            <div className="rise rise-3 mt-8 flex flex-wrap gap-3">
+              <Link href="#quote" className={buttonStyles()}>
+                Request a quote
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <a href={site.phone.href} className={buttonStyles({ variant: "outlineLight" })}>
+                <Phone className="h-4 w-4" aria-hidden />
+                {site.phone.display}
+              </a>
+            </div>
+            <ul className="rise rise-4 mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-muted">
+              <li className="flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden />
+                {site.licenseLabel}
+              </li>
+              <li className="flex items-center gap-2">
+                <Clock className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden />
+                {site.hours.label}
+              </li>
+              <li className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden />
+                Ontario, California
+              </li>
+            </ul>
           </div>
-          <nav className="flex flex-wrap space-x-4 md:space-x-8">
-            <a href="#home" className="transition ease-in-out duration-300 hover:underline hover:text-[#CD252B]">Home</a>
-            <a href="#insurance-coverages" className="transition ease-in-out duration-300 hover:underline hover:text-[#CD252B]">Insurance Coverages</a>
-            <a href="#location-contact" className="transition ease-in-out duration-300 hover:underline hover:text-[#CD252B]">Location & Contact</a>
-            <a href="#google-reviews" className="transition ease-in-out duration-300 hover:underline hover:text-[#CD252B]">Google Reviews</a>
-          </nav>
-        </div>
-      </header>
 
-      {/* Carousel Section */}
-      <section id="home" className="relative bg-cover bg-center h-screen hidden md:block">
-        <Carousel />
-        <div className="absolute inset-0 flex justify-center items-center">
-          <a href="#location-contact" className="bg-red-600 text-white font-bold px-6 py-2 rounded hover:bg-red-700 z-50">
-            Get Your Quote
-          </a>
-        </div>
-      </section>
-
-      {/* Insurance Coverages Section */}
-      <section id="insurance-coverages" className="p-4 md:p-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 md:mb-6">Insurance Coverages</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {insuranceCoverages.map((coverage) => (
+          <div className="relative lg:col-span-5">
             <div
-              key={coverage.id}
-              className="bg-[#F8EEEE] flex flex-col md:flex-row items-center p-6 rounded-lg shadow-lg hover:shadow-2xl transition-transform transform hover:scale-105 cursor-pointer"
-              onClick={() => openModal(coverage)}
+              aria-hidden
+              className="absolute -bottom-4 -right-4 hidden h-full w-full border-b-4 border-r-4 border-primary lg:block"
+            />
+            <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[4/5]">
+              <Image
+                src="/g2truck.jpg"
+                alt="Two white box trucks parked outside a commercial building"
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute bottom-4 left-4 right-4 bg-card p-5 text-foreground sm:right-auto sm:max-w-xs">
+                <p className="font-display text-xl font-semibold uppercase leading-none">
+                  One broker, more carriers
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  We shop the market so you don&apos;t have to.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Assurance strip */}
+      <section aria-label="Why work with G2" className="border-b border-border bg-background">
+        <div className="container-x">
+          <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {assurancePoints.map((point, index) => {
+              const Icon = assuranceIcons[index] ?? ShieldCheck;
+              return (
+                <div key={point.title} className="bg-background p-6 lg:p-8">
+                  <Icon className="h-6 w-6 text-primary" aria-hidden />
+                  <h2 className="mt-4 font-display text-xl font-semibold uppercase leading-none">
+                    {point.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {point.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Coverage */}
+      <section className="border-b border-border bg-card">
+        <div className="container-x py-16 md:py-24">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-primary">What we cover</p>
+              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.01em] text-balance sm:text-5xl lg:text-[3.5rem]">
+                Coverage built around how you run your business.
+              </h2>
+            </div>
+            <div className="flex max-w-sm flex-col items-start gap-4 md:items-end">
+              <p className="text-base leading-relaxed text-muted-foreground">
+                From storefronts and warehouses to fleets and job sites — plus personal lines when
+                you need them.
+              </p>
+              <ButtonLink href="/coverage" variant="outline" size="sm">
+                Compare all coverage
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </ButtonLink>
+            </div>
+          </div>
+          <div className="mt-10">
+            <CoverageGrid />
+          </div>
+        </div>
+      </section>
+
+      {/* Why G2 */}
+      <section className="bg-background">
+        <div className="container-x py-16 md:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="relative lg:col-span-5">
+              <div aria-hidden className="absolute -left-4 -top-4 hidden h-40 w-40 bg-primary lg:block" />
+              <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[4/5]">
+                <Image
+                  src="/carousel-01.jpg"
+                  alt="Modern open-plan office with glass-walled meeting rooms"
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+                <div className="absolute bottom-4 right-4 flex items-center gap-3 bg-card p-4 text-foreground shadow-lg">
+                  <ShieldCheck className="h-8 w-8 shrink-0 text-primary" aria-hidden />
+                  <div>
+                    <p className="font-display text-lg font-semibold uppercase leading-none">
+                      Independent broker
+                    </p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                      {site.licenseLabel}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <p className="eyebrow text-primary">Why G2</p>
+              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.01em] text-balance sm:text-5xl">
+                One broker. More options. Less runaround.
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                Every carrier has its own appetite, limits, and pricing. As an independent broker,
+                we do the comparing for you and recommend the program that actually fits your
+                operation — not the one that is easiest to sell.
+              </p>
+              <ul className="mt-8 space-y-5">
+                {whyG2.map((item) => (
+                  <li key={item.title} className="flex gap-4">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-secondary text-primary">
+                      <Check className="h-4 w-4" aria-hidden />
+                    </span>
+                    <div>
+                      <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-9">
+                <ButtonLink href="/about" variant="dark">
+                  Meet your broker
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="bg-ink text-ink-foreground">
+        <div className="container-x py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <p className="eyebrow text-primary-soft">How it works</p>
+              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.01em] text-balance sm:text-5xl">
+                From first call to covered — in three steps.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-ink-muted">
+                Insurance shouldn&apos;t feel like a guessing game. Here&apos;s what working with G2
+                looks like.
+              </p>
+            </div>
+            <ol className="lg:col-span-8">
+              {steps.map((step, index) => (
+                <li
+                  key={step.number}
+                  className={`grid grid-cols-[auto,1fr] gap-5 border-t border-ink-border py-7 sm:gap-8 ${
+                    index === 0 ? "border-t-0 pt-0" : ""
+                  } ${index === steps.length - 1 ? "pb-0" : ""}`}
+                >
+                  <span
+                    aria-hidden
+                    className="font-display text-5xl font-bold leading-none text-primary-soft sm:text-6xl"
+                  >
+                    {step.number}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold uppercase leading-none sm:text-3xl">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section className="border-y border-border bg-card">
+        <div className="container-x py-16 md:py-24">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow text-primary">Google reviews</p>
+              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.01em] text-balance sm:text-5xl">
+                What clients say on Google.
+              </h2>
+            </div>
+            <a
+              href={site.reviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.12em] text-primary transition-colors hover:text-primary-hover"
             >
-              <Image src={coverage.icon} alt={coverage.title} width={96} height={96} className="mb-4 md:mb-0 md:mr-4" />
-              <h3 className="text-lg text-[#CD252B] font-semibold">{coverage.title} &gt;</h3>
-            </div>
-          ))}
-        </div>
+              Read reviews on Google
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
+          </div>
 
-        <div className="flex justify-center mt-4 md:mt-6">
-          <a href="#location-contact" className="bg-red-600 text-white w-full max-w-[350px] text-center py-3 rounded-lg shadow-md hover:bg-red-700 transition">
-            Get Your Quote
-          </a>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {reviews.map((review) => (
+              <figure
+                key={review.name}
+                className="flex flex-col border border-border bg-background p-6 lg:p-7"
+              >
+                <div className="flex items-center gap-1" role="img" aria-label="Rated 5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star key={index} className="h-4 w-4 fill-primary text-primary" aria-hidden />
+                  ))}
+                </div>
+                <blockquote className="mt-5 flex-1 text-base leading-relaxed text-foreground">
+                  &ldquo;{review.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-6 border-t border-border pt-4">
+                  <span className="block text-sm font-semibold text-foreground">{review.name}</span>
+                  <span className="mt-0.5 block text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                    {review.meta}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white rounded-lg p-8 w-full max-w-md">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-2xl font-bold text-[#CD252B]">{modalContent.title}</h3>
-              <button className="text-xl font-bold" onClick={closeModal}>✕</button>
+      {/* Service area */}
+      <section className="border-b border-border bg-background">
+        <div className="container-x py-14 md:py-20">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="eyebrow text-primary">Service area</p>
+              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.01em] text-balance sm:text-5xl">
+                Serving Ontario and the Inland Empire.
+              </h2>
             </div>
-            <p className="text-gray-600">{modalContent.description}</p>
-            <div className="flex justify-center mt-6">
-              <button className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700" onClick={closeModal}>
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Confirmation Popup */}
-      {isConfirmationOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-sm md:max-w-md lg:max-w-lg">
-            <h3 className="text-xl md:text-2xl font-bold text-[#CD252B] text-center">Thank you!</h3>
-            <p className="text-gray-600 mt-4 text-center">Your request has been sent successfully. We will get back to you soon.</p>
-            <div className="flex justify-center mt-6">
-              <button className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700" onClick={closeConfirmation}>
-                Close
-              </button>
+            <div className="lg:col-span-7">
+              <p className="text-lg leading-relaxed text-muted-foreground">
+                Our office is on Shelby Street in Ontario, just off the 10 Freeway. We work with
+                businesses across San Bernardino and Riverside counties — by phone, email, or in
+                person.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {site.serviceAreas.map((city) => (
+                  <li key={city} className="border border-border bg-card px-3 py-1.5 text-sm text-foreground">
+                    {city}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
-      )}
-
-      {/* Location and Contact Section */}
-      <section id="location-contact" className="p-8 md:p-16 flex flex-wrap gap-8 bg-[#F8EEEE]">
-        <h2 className="text-3xl md:text-4xl font-bold text-center w-full mb-6">Location & Contact</h2>
-        <div className='rounded-2xl p-6 bg-white shadow-lg flex flex-col gap-6 flex-1'>
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d206.56224702158576!2d-117.57852742718241!3d34.06961801767697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c335a0d776616f%3A0xc8b866bfc4088f5c!2s3350%20Shelby%20St%20%23200%2C%20Ontario%2C%20CA%2091764!5e0!3m2!1sen!2sus!4v1729128388087!5m2!1sen!2sus" 
-            width="100%" 
-            height="264" 
-            className='shadow-xl' 
-            loading="lazy" 
-            referrerPolicy="no-referrer-when-downgrade">
-          </iframe>
-          <div className="grid grid-cols-[auto,1fr] gap-x-2 items-start mt-6">
-            <span className="text-[#CD252B] font-semibold text-lg md:text-xl">Location:</span>
-            <a href="https://maps.app.goo.gl/qdF7TKZrKGaw6dqG6" className='underline hover:text-[#CD252B] text-lg md:text-xl'>3350 Shelby St, Ste 200 Ontario CA 91764</a>
-
-            <span className="text-[#CD252B] font-semibold text-lg md:text-xl">Phone:</span>
-            <a href="tele:909-493-3220" className='underline hover:text-[#CD252B] text-lg md:text-xl'>909-493-3220</a>
-
-            <span className="text-[#CD252B] font-semibold text-lg md:text-xl">Email:</span>
-            <a href="mailto:veronica@getg2insurance.com" className='underline hover:text-[#CD252B] text-lg md:text-xl'>veronica@getg2insurance.com</a>
-
-            <span className="text-[#CD252B] font-semibold text-lg md:text-xl">Hours:</span>
-            <p className='text-lg md:text-xl'>Monday - Friday, 9:00 AM - 6:00 PM</p>
-          </div>
-        </div>
-
-        <form onSubmit={handleSubmit} className='bg-white shadow-lg p-6 flex flex-col gap-6 rounded-xl flex-1'>
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex flex-col gap-4 w-full">
-              <label className="text-[#CD252B] italic text-sm">Full Name*</label>
-              <input name="name" type="text" placeholder='Name' className='shadow-lg rounded-lg px-4 py-2 w-full' required />
-            </div>
-            <div className="flex flex-col gap-4 w-full">
-              <label className="text-[#CD252B] italic text-sm">Email*</label>
-              <input name="email" type="email" placeholder='info@getg2insurance.com' className='shadow-lg rounded-lg px-4 py-2 w-full' required />
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex flex-col gap-4 w-full">
-              <label className="text-[#CD252B] italic text-sm">Phone Number*</label>
-              <input name="number" type="text" placeholder='909-493-3220...' className='shadow-lg rounded-lg px-4 py-2 w-full' required />
-            </div>
-            <div className="flex flex-col gap-4 w-full">
-              <label className="text-[#CD252B] italic text-sm">Insurance*</label>
-              <input name="insurance" type="text" placeholder='Commercial Property Insurance...' className='shadow-lg rounded-lg px-4 py-2 w-full' required />
-            </div>
-          </div>
-
-          <label className="text-[#CD252B] italic text-sm">Comment (Optional)</label>
-          <textarea name="comment" placeholder="Give us more information about your case, or any questions you have." className="shadow-lg rounded-lg px-4 py-12 w-full" />
-
-          <div className="flex gap-4 self-end">
-            <button className='bg-[#909090] text-white rounded-xl shadow-xl px-4 py-2' type="reset">Clear</button>
-            <button className='bg-[#CD252B] text-white rounded-xl shadow-xl font-bold px-4 py-2' type="submit">Quote</button>
-          </div>
-        </form>
-      </section>
-
-      {/* Google Reviews Section */}
-      <section id="google-reviews" className="p-8 md:p-16 bg-white text-center">
-        <h2 className="text-3xl font-bold mb-8">Top Rated on Google</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <a href="https://www.google.com/search?client=firefox-b-1-d&q=g2+insurance+#" target="_blank" rel="noopener noreferrer" className="flex justify-center">
-            <Image src="/Review-01.PNG" alt="Review 1" width={1200} height={1200} className="rounded-lg shadow-lg transition transform duration-300 hover:scale-105 hover:shadow-2xl w-3/4 md:w-full lg:w-[700px]" />
-          </a>
-          <a href="https://www.google.com/search?client=firefox-b-1-d&q=g2+insurance+#" target="_blank" rel="noopener noreferrer" className="flex justify-center">
-            <Image src="/Review-02.PNG" alt="Review 2" width={1200} height={1200} className="rounded-lg shadow-lg transition transform duration-300 hover:scale-105 hover:shadow-2xl w-3/4 md:w-full lg:w-[700px]" />
-          </a>
-          <a href="https://www.google.com/search?client=firefox-b-1-d&q=g2+insurance+#" target="_blank" rel="noopener noreferrer" className="flex justify-center">
-            <Image src="/Review-03.PNG" alt="Review 3" width={1200} height={1200} className="rounded-lg shadow-lg transition transform duration-300 hover:scale-105 hover:shadow-2xl w-3/4 md:w-full lg:w-[700px]" />
-          </a>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="p-6 bg-[#F8EEEE] text-black text-center md:flex md:justify-between md:items-center">
-        <p className="text-sm md:text-lg">© 2025 G2 Business & Auto Insurance. All rights reserved.</p>
-        <nav className="flex justify-center gap-4 mt-4 md:mt-0">
-          <a href="#home" className="hover:underline">Home</a>
-          <a href="#insurance-coverages" className="hover:underline">Insurance Coverages</a>
-          <a href="#location-contact" className="hover:underline">Location & Contact</a>
-          <a href="#google-reviews" className="hover:underline">Google Reviews</a>
-        </nav>
-      </footer>
-    </div>
+      {/* FAQ */}
+      <section className="bg-background">
+        <div className="container-x py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <p className="eyebrow text-primary">FAQ</p>
+              <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.01em] text-balance sm:text-5xl">
+                Questions, answered.
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+                Don&apos;t see your question? Call{" "}
+                <a href={site.phone.href} className="link-underline font-semibold text-foreground">
+                  {site.phone.display}
+                </a>{" "}
+                or send a message below.
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <FaqList items={homeFaqs} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <QuoteSection source="/" />
+    </>
   );
 }
