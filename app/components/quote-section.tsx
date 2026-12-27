@@ -28,38 +28,38 @@ export function QuoteSection({
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <div className="bg-ink p-6 text-ink-foreground sm:p-8">
+            <div className="border border-border bg-card p-6 sm:p-8">
               <h3 className="font-display text-2xl font-semibold uppercase leading-none">
                 Talk to a broker
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Independent, local, and licensed in California. Call, email, or visit our Ontario
                 office by appointment.
               </p>
               <dl className="mt-6 space-y-5">
                 <div className="flex gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary-soft" aria-hidden />
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                       Phone
                     </dt>
                     <dd className="mt-0.5 text-base font-semibold">
-                      <a href={site.phone.href} className="transition-colors hover:text-primary-soft">
+                      <a href={site.phone.href} className="transition-colors hover:text-primary">
                         {site.phone.display}
                       </a>
                     </dd>
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary-soft" aria-hidden />
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
                   <div className="min-w-0">
-                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                       Email
                     </dt>
                     <dd className="mt-0.5 break-words text-base font-semibold">
                       <a
                         href={`mailto:${site.email}`}
-                        className="transition-colors hover:text-primary-soft"
+                        className="transition-colors hover:text-primary"
                       >
                         {site.email}
                       </a>
@@ -67,9 +67,9 @@ export function QuoteSection({
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary-soft" aria-hidden />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                       Office
                     </dt>
                     <dd className="mt-0.5 text-base font-semibold">
@@ -77,7 +77,7 @@ export function QuoteSection({
                         href={site.mapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="transition-colors hover:text-primary-soft"
+                        className="transition-colors hover:text-primary"
                       >
                         {site.address.line}
                       </a>
@@ -85,18 +85,18 @@ export function QuoteSection({
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary-soft" aria-hidden />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                       Hours
                     </dt>
                     <dd className="mt-0.5 text-base font-semibold">{site.hours.label}</dd>
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary-soft" aria-hidden />
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                       License
                     </dt>
                     <dd className="mt-0.5 text-base font-semibold">{site.licenseLabel}</dd>

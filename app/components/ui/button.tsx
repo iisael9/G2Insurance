@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "dark" | "light" | "outline" | "outlineLight";
+type ButtonVariant = "primary" | "light" | "lightOutline" | "outline";
 type ButtonSize = "default" | "sm";
 
 const base =
@@ -9,11 +9,10 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
-  dark: "bg-ink text-ink-foreground hover:bg-primary",
-  light: "bg-card text-ink hover:bg-secondary",
+  light: "bg-card text-primary hover:bg-secondary",
+  lightOutline:
+    "border border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary",
   outline: "border border-input bg-transparent text-foreground hover:border-primary hover:text-primary",
-  outlineLight:
-    "border border-ink-foreground text-ink-foreground hover:bg-ink-foreground hover:text-ink",
 };
 
 const sizes: Record<ButtonSize, string> = {

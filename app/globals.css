@@ -4,25 +4,21 @@
 
 :root {
   --background: #fbf9f6;
-  --foreground: #191512;
+  --foreground: #1c1714;
   --card: #ffffff;
-  --card-foreground: #191512;
+  --card-foreground: #1c1714;
   --primary: #c8202b;
   --primary-hover: #a81a23;
   --primary-foreground: #ffffff;
-  --primary-soft: #f47c82;
+  --primary-soft: #f8e3e4;
   --primary-deep: #6e1319;
-  --secondary: #f1ece5;
-  --secondary-foreground: #191512;
-  --muted: #efeae3;
-  --muted-foreground: #6b6259;
-  --border: #e2dbd2;
+  --secondary: #f2ece4;
+  --secondary-foreground: #1c1714;
+  --muted: #efe9e1;
+  --muted-foreground: #6a6158;
+  --border: #e3dbd1;
   --input: #d3cbc1;
   --ring: #c8202b;
-  --ink: #16120f;
-  --ink-foreground: #f7f3ee;
-  --ink-muted: #b8afa5;
-  --ink-border: #2f2722;
 }
 
 @layer base {

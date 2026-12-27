@@ -14,7 +14,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#16120f",
+          backgroundColor: "#fbf9f6",
           padding: "64px 72px",
           fontFamily: "sans-serif",
         }}
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
             <div style={{ width: "72px", height: "12px", backgroundColor: "#c8202b" }} />
             <div style={{ width: "40px", height: "12px", backgroundColor: "#6e1319" }} />
           </div>
-          <div style={{ display: "flex", color: "#f7f3ee", fontSize: "26px", letterSpacing: "5px", fontWeight: 700 }}>
+          <div style={{ display: "flex", color: "#1c1714", fontSize: "26px", letterSpacing: "5px", fontWeight: 700 }}>
             G2 BUSINESS &amp; AUTO INSURANCE
           </div>
         </div>
@@ -34,7 +34,7 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              color: "#f7f3ee",
+              color: "#1c1714",
               fontSize: "82px",
               fontWeight: 800,
               lineHeight: 1,
@@ -48,7 +48,7 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              color: "#f47c82",
+              color: "#c8202b",
               fontSize: "82px",
               fontWeight: 800,
               lineHeight: 1.05,
@@ -65,10 +65,10 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #2f2722",
+            borderTop: "1px solid #e3dbd1",
             paddingTop: "26px",
             fontSize: "24px",
-            color: "#b8afa5",
+            color: "#6a6158",
           }}
         >
           <div style={{ display: "flex" }}>(909) 493-3220 · Independent broker</div>

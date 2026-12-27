@@ -135,19 +135,19 @@ export default function AboutPage() {
                 />
               </div>
 
-              <div className="bg-ink p-6 text-ink-foreground sm:p-8">
+              <div className="border border-border bg-card p-6 sm:p-8">
                 <h2 className="font-display text-2xl font-semibold uppercase leading-none">
                   At a glance
                 </h2>
                 <dl className="mt-6 space-y-4">
                   {facts.map((fact) => (
                     <div key={fact.label}>
-                      <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                      <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                         {fact.label}
                       </dt>
-                      <dd className="mt-0.5 text-sm font-medium leading-relaxed text-ink-foreground">
+                      <dd className="mt-0.5 text-sm font-medium leading-relaxed text-foreground">
                         {"href" in fact && fact.href ? (
-                          <a href={fact.href} className="transition-colors hover:text-primary-soft">
+                          <a href={fact.href} className="transition-colors hover:text-primary">
                             {fact.value}
                           </a>
                         ) : (

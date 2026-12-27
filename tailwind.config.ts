@@ -31,12 +31,6 @@ const config: Config = {
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
-        ink: {
-          DEFAULT: "var(--ink)",
-          foreground: "var(--ink-foreground)",
-          muted: "var(--ink-muted)",
-          border: "var(--ink-border)",
-        },
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],

@@ -3,16 +3,16 @@ import Link from "next/link";
 import { coverages } from "@/lib/coverages";
 import { site } from "@/lib/site";
 
-const footerLink = "text-sm text-ink-muted transition-colors hover:text-ink-foreground";
-const footerHeading = "font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary-soft";
+const footerLink = "text-sm text-muted-foreground transition-colors hover:text-primary";
+const footerHeading = "font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-ink-foreground">
+    <footer className="border-t border-border bg-card">
       <div className="container-x py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link href="/" className="inline-flex bg-card p-3">
+            <Link href="/" className="inline-flex">
               <Image
                 src="/g2logo.png"
                 alt="G2 Business & Auto Insurance"
@@ -22,30 +22,30 @@ export function SiteFooter() {
                 className="h-14 w-auto"
               />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-muted">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Independent insurance broker in Ontario, California, helping businesses and vehicle
               owners across the Inland Empire find coverage that fits.
             </p>
-            <address className="mt-5 text-sm not-italic leading-relaxed text-ink-muted">
-              <span className="block text-ink-foreground">{site.legalName}</span>
+            <address className="mt-5 text-sm not-italic leading-relaxed text-muted-foreground">
+              <span className="block font-medium text-foreground">{site.legalName}</span>
               <a
                 href={site.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-ink-foreground"
+                className="transition-colors hover:text-primary"
               >
                 {site.address.line}
               </a>
               <br />
-              <a href={site.phone.href} className="transition-colors hover:text-ink-foreground">
+              <a href={site.phone.href} className="transition-colors hover:text-primary">
                 {site.phone.display}
               </a>
               {" · "}
-              <a href={`mailto:${site.email}`} className="transition-colors hover:text-ink-foreground">
+              <a href={`mailto:${site.email}`} className="transition-colors hover:text-primary">
                 {site.email}
               </a>
             </address>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary-soft">
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
               {site.licenseLabel}
             </p>
           </div>
@@ -112,15 +112,15 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-ink-border pt-6">
-          <p className="max-w-4xl text-xs leading-relaxed text-ink-muted">
+        <div className="mt-12 border-t border-border pt-6">
+          <p className="max-w-4xl text-xs leading-relaxed text-muted-foreground">
             Coverage descriptions on this website are general summaries for informational purposes
             only and do not modify or replace the terms, conditions, limits, or exclusions of any
             insurance policy. Coverage availability varies by carrier, underwriting, and state.
             Submitting a quote request does not bind coverage. {site.name} is a licensed California
             insurance broker, {site.licenseLabel}.
           </p>
-          <p className="mt-4 text-xs text-ink-muted">
+          <p className="mt-4 text-xs text-muted-foreground">
             © {new Date().getFullYear()} {site.legalName} dba {site.name}. All rights reserved.
           </p>
         </div>

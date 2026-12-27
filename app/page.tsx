@@ -72,18 +72,18 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink text-ink-foreground">
+      <section className="relative overflow-hidden border-b border-border bg-secondary">
         <div className="container-x relative grid gap-10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
           <div className="flex flex-col justify-center lg:col-span-7">
-            <p className="eyebrow rise flex items-center gap-3 text-primary-soft">
+            <p className="eyebrow rise flex items-center gap-3 text-primary">
               <span aria-hidden className="h-2 w-2 shrink-0 bg-primary" />
               Independent insurance broker · Ontario, CA
             </p>
-            <h1 className="rise rise-1 mt-6 font-display text-[2.75rem] font-bold uppercase leading-[0.9] tracking-[-0.01em] text-balance sm:text-6xl lg:text-[4.6rem] xl:text-[5.1rem]">
+            <h1 className="rise rise-1 mt-6 font-display text-[2.75rem] font-bold uppercase leading-[0.9] tracking-[-0.01em] text-balance text-foreground sm:text-6xl lg:text-[4.6rem] xl:text-[5.1rem]">
               Business &amp; auto insurance in{" "}
-              <span className="text-primary-soft">Ontario, CA</span>
+              <span className="text-primary">Ontario, CA</span>
             </h1>
-            <p className="rise rise-2 mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+            <p className="rise rise-2 mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               G2 is a local, independent broker. We compare coverage from multiple carriers to
               protect your business, your vehicles, and the people who keep them running — then
               stay with you at renewal and claim time.
@@ -93,22 +93,22 @@ export default function HomePage() {
                 Request a quote
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <a href={site.phone.href} className={buttonStyles({ variant: "outlineLight" })}>
+              <a href={site.phone.href} className={buttonStyles({ variant: "outline" })}>
                 <Phone className="h-4 w-4" aria-hidden />
                 {site.phone.display}
               </a>
             </div>
-            <ul className="rise rise-4 mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-muted">
+            <ul className="rise rise-4 mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 {site.licenseLabel}
               </li>
               <li className="flex items-center gap-2">
-                <Clock className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden />
+                <Clock className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 {site.hours.label}
               </li>
               <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden />
+                <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 Ontario, California
               </li>
             </ul>
@@ -121,8 +121,8 @@ export default function HomePage() {
             />
             <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[4/5]">
               <Image
-                src="/g2truck.jpg"
-                alt="Two white box trucks parked outside a commercial building"
+                src="/hero-ontario-business.jpg"
+                alt="A local business owner standing beside his work van outside an auto shop in Southern California"
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
@@ -198,8 +198,8 @@ export default function HomePage() {
               <div aria-hidden className="absolute -left-4 -top-4 hidden h-40 w-40 bg-primary lg:block" />
               <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[4/5]">
                 <Image
-                  src="/carousel-01.jpg"
-                  alt="Modern open-plan office with glass-walled meeting rooms"
+                  src="/why-g2-broker.jpg"
+                  alt="An insurance broker reviewing coverage documents with two small-business owners at a table"
                   fill
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover"
@@ -242,7 +242,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <div className="mt-9">
-                <ButtonLink href="/about" variant="dark">
+                <ButtonLink href="/about">
                   Meet your broker
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </ButtonLink>
@@ -253,15 +253,15 @@ export default function HomePage() {
       </section>
 
       {/* Process */}
-      <section className="bg-ink text-ink-foreground">
+      <section className="border-y border-border bg-secondary">
         <div className="container-x py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <p className="eyebrow text-primary-soft">How it works</p>
+              <p className="eyebrow text-primary">How it works</p>
               <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.01em] text-balance sm:text-5xl">
                 From first call to covered — in three steps.
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-ink-muted">
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground">
                 Insurance shouldn&apos;t feel like a guessing game. Here&apos;s what working with G2
                 looks like.
               </p>
@@ -270,13 +270,13 @@ export default function HomePage() {
               {steps.map((step, index) => (
                 <li
                   key={step.number}
-                  className={`grid grid-cols-[auto,1fr] gap-5 border-t border-ink-border py-7 sm:gap-8 ${
+                  className={`grid grid-cols-[auto,1fr] gap-5 border-t border-border py-7 sm:gap-8 ${
                     index === 0 ? "border-t-0 pt-0" : ""
                   } ${index === steps.length - 1 ? "pb-0" : ""}`}
                 >
                   <span
                     aria-hidden
-                    className="font-display text-5xl font-bold leading-none text-primary-soft sm:text-6xl"
+                    className="font-display text-5xl font-bold leading-none text-primary sm:text-6xl"
                   >
                     {step.number}
                   </span>
@@ -284,7 +284,7 @@ export default function HomePage() {
                     <h3 className="font-display text-2xl font-semibold uppercase leading-none sm:text-3xl">
                       {step.title}
                     </h3>
-                    <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
+                    <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
                       {step.body}
                     </p>
                   </div>

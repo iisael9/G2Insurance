@@ -105,12 +105,12 @@ export default function CoveragePage({ params }: CoveragePageProps) {
 
             <aside className="lg:col-span-4">
               <div className="flex flex-col gap-6 lg:sticky lg:top-28">
-                <div className="bg-ink p-7 text-ink-foreground">
-                  <p className="eyebrow text-primary-soft">Talk to a broker</p>
+                <div className="border border-border bg-secondary p-7">
+                  <p className="eyebrow text-primary">Talk to a broker</p>
                   <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-none">
                     Let&apos;s review your coverage.
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     Tell us about your operations and we&apos;ll compare options from multiple
                     carriers.
                   </p>
@@ -121,13 +121,13 @@ export default function CoveragePage({ params }: CoveragePageProps) {
                     </Link>
                     <a
                       href={site.phone.href}
-                      className={buttonStyles({ variant: "outlineLight", className: "w-full" })}
+                      className={buttonStyles({ variant: "outline", className: "w-full" })}
                     >
                       <Phone className="h-4 w-4" aria-hidden />
                       {site.phone.display}
                     </a>
                   </div>
-                  <p className="mt-4 text-xs uppercase tracking-[0.16em] text-ink-muted">
+                  <p className="mt-4 text-xs uppercase tracking-[0.16em] text-muted-foreground">
                     {site.licenseLabel}
                   </p>
                 </div>

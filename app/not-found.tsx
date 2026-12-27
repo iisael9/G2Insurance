@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="bg-ink text-ink-foreground">
+    <section className="bg-secondary">
       <div className="container-x py-24 md:py-32">
-        <p className="eyebrow text-primary-soft">404</p>
+        <p className="eyebrow text-primary">404</p>
         <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.01em] sm:text-6xl">
           We couldn&apos;t find that page.
         </h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
           The page may have moved, or the link might be out of date. Try the coverage index, head
           back home, or give us a call.
         </p>
@@ -26,10 +26,10 @@ export default function NotFound() {
             Back to home
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <Link href="/coverage" className={buttonStyles({ variant: "outlineLight" })}>
+          <Link href="/coverage" className={buttonStyles({ variant: "outline" })}>
             Explore coverage
           </Link>
-          <a href={site.phone.href} className={buttonStyles({ variant: "outlineLight" })}>
+          <a href={site.phone.href} className={buttonStyles({ variant: "outline" })}>
             <Phone className="h-4 w-4" aria-hidden />
             {site.phone.display}
           </a>
