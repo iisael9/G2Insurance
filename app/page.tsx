@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { CoverageGrid } from "./components/coverage-grid";
 import { FaqList } from "./components/faq-list";
+import { HeroCarousel } from "./components/hero-carousel";
 import { QuoteSection } from "./components/quote-section";
 import { ButtonLink, buttonStyles } from "./components/ui/button";
 import { assurancePoints, homeFaqs, reviews, site } from "@/lib/site";
@@ -119,24 +120,7 @@ export default function HomePage() {
               aria-hidden
               className="absolute -bottom-4 -right-4 hidden h-full w-full border-b-4 border-r-4 border-primary lg:block"
             />
-            <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[4/5]">
-              <Image
-                src="/hero-ontario-business.jpg"
-                alt="A local business owner standing beside his work van outside an auto shop in Southern California"
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute bottom-4 left-4 right-4 bg-card p-5 text-foreground sm:right-auto sm:max-w-xs">
-                <p className="font-display text-xl font-semibold uppercase leading-none">
-                  One broker, more carriers
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  We shop the market so you don&apos;t have to.
-                </p>
-              </div>
-            </div>
+            <HeroCarousel />
           </div>
         </div>
       </section>
